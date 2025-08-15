@@ -1,0 +1,385 @@
+[
+    {
+        "id": "a818e87ea70195e2",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "78ed4e506fc67b3a",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "7d5f881073684ebb",
+        "type": "ui_tab",
+        "name": "Đăng nhập",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "e241a2fd20b71d0b",
+        "type": "ui_group",
+        "name": "Form đăng nhập",
+        "tab": "7d5f881073684ebb",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "a240af03847dcbe9",
+        "type": "ui_tab",
+        "name": "Đăng ký",
+        "icon": "dashboard",
+        "order": 2,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "85fd1be5c82b7fb0",
+        "type": "ui_group",
+        "name": "Form đăng ký",
+        "tab": "a240af03847dcbe9",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "2570b957fd363e47",
+        "type": "ui_form",
+        "z": "a818e87ea70195e2",
+        "name": "Register",
+        "label": "Đăng ký",
+        "group": "85fd1be5c82b7fb0",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "options": [
+            {
+                "label": "Tài khoản",
+                "value": "username",
+                "type": "text",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Mật khẩu",
+                "value": "password",
+                "type": "password",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Email",
+                "value": "email",
+                "type": "text",
+                "required": true,
+                "rows": null
+            }
+        ],
+        "formValue": {
+            "username": "",
+            "password": "",
+            "email": ""
+        },
+        "payload": "",
+        "submit": "Đăng ký",
+        "cancel": "Hủy",
+        "topic": "payload",
+        "topicType": "msg",
+        "splitLayout": "",
+        "className": "",
+        "x": 100,
+        "y": 200,
+        "wires": [
+            [
+                "2efc8f1d7dcf37be"
+            ]
+        ]
+    },
+    {
+        "id": "2efc8f1d7dcf37be",
+        "type": "function",
+        "z": "a818e87ea70195e2",
+        "name": "function tạo pending user",
+        "func": "// Lấy dữ liệu từ form\nlet username = msg.payload.username;\nlet email = msg.payload.email;\nlet password = msg.payload.password; // chỉ 1 trường password\n\n// Kiểm tra dữ liệu trống\nif(!username || !email || !password){\n    msg.payload = \"Vui lòng điền đầy đủ thông tin!\";\n    return msg;\n}\n\n// Lấy danh sách pending và approved users\nlet pendingUsers = flow.get('pendingUsers') || [];\nlet approvedUsers = flow.get('approvedUsers') || [];\n\n// Kiểm tra username đã tồn tại chưa\nif(pendingUsers.find(u => u.username === username) || approvedUsers.find(u => u.username === username)){\n    msg.payload = \"Username này đã tồn tại!\";\n    return msg;\n}\n\n// Tạo user mới và thêm vào pendingUsers\nlet newUser = { username, email, password };\npendingUsers.push(newUser);\nflow.set('pendingUsers', pendingUsers);\n\n// Link public từ ngrok (copy link bạn đang chạy)\nvar localURL = \"https://nodered.doan2025.io.vn\"; // Địa chỉ IPv4 của máy chạy Node-RED\n\nmsg.payload = {\n    to: \"hohuunam03102003@gmail.com\", // Gmail admin\n    topic: \"Xác nhận đăng ký mới\",\n    payload: `Người dùng ${newUser.username} muốn đăng ký.\\nNhấn link approve: ${localURL}/approve?username=${newUser.username}`\n};\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 310,
+        "y": 200,
+        "wires": [
+            [
+                "e257627d29042681"
+            ]
+        ]
+    },
+    {
+        "id": "e257627d29042681",
+        "type": "e-mail",
+        "z": "a818e87ea70195e2",
+        "server": "smtp.gmail.com",
+        "port": "465",
+        "authtype": "BASIC",
+        "saslformat": true,
+        "token": "oauth2Response.access_token",
+        "secure": true,
+        "tls": true,
+        "name": "hohuunam03102003@gmail.com",
+        "dname": "SMTP Gmail",
+        "x": 590,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "aa23929cf376cd32",
+        "type": "http in",
+        "z": "a818e87ea70195e2",
+        "name": "Approve User",
+        "url": "/approve",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 90,
+        "y": 260,
+        "wires": [
+            [
+                "bc10dd814fb1f62f"
+            ]
+        ]
+    },
+    {
+        "id": "bc10dd814fb1f62f",
+        "type": "function",
+        "z": "a818e87ea70195e2",
+        "name": "xử lý approve",
+        "func": "let username = msg.req.query.username;\nlet pendingUsers = flow.get('pendingUsers') || [];\nlet approvedUsers = flow.get('approvedUsers') || [];\n\nlet index = pendingUsers.findIndex(u => u.username === username);\nif(index !== -1){\n    let user = pendingUsers.splice(index,1)[0];\n    approvedUsers.push(user);\n    flow.set('pendingUsers', pendingUsers);\n    flow.set('approvedUsers', approvedUsers);\n    msg.payload = `User ${username} đã được approve!`;\n} else {\n    msg.payload = `User ${username} không tìm thấy hoặc đã approve!`;\n}\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 280,
+        "y": 260,
+        "wires": [
+            [
+                "82827127bd7d2162"
+            ]
+        ]
+    },
+    {
+        "id": "4f72c3bf02c6b846",
+        "type": "ui_form",
+        "z": "a818e87ea70195e2",
+        "name": "Logion",
+        "label": "Login",
+        "group": "e241a2fd20b71d0b",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "options": [
+            {
+                "label": "Tài khoản",
+                "value": "username",
+                "type": "text",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Mật khẩu",
+                "value": "password",
+                "type": "password",
+                "required": true,
+                "rows": null
+            }
+        ],
+        "formValue": {
+            "username": "",
+            "password": ""
+        },
+        "payload": "",
+        "submit": "submit",
+        "cancel": "cancel",
+        "topic": "login",
+        "topicType": "msg",
+        "splitLayout": "",
+        "className": "",
+        "x": 630,
+        "y": 260,
+        "wires": [
+            [
+                "92b8fe451142dee3"
+            ]
+        ]
+    },
+    {
+        "id": "92b8fe451142dee3",
+        "type": "function",
+        "z": "a818e87ea70195e2",
+        "name": "function 1",
+        "func": "let loginUser = msg.payload;\nlet approvedUsers = flow.get('approvedUsers') || [];\n\nlet user = approvedUsers.find(u => u.username === loginUser.username && u.password === loginUser.password);\n\nif(user){\n    msg.payload = \"Login thành công!\";\n}else{\n    msg.payload = \"Login thất bại!\";\n}\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 760,
+        "y": 260,
+        "wires": [
+            [
+                "ff0d587eae351a76"
+            ]
+        ]
+    },
+    {
+        "id": "82827127bd7d2162",
+        "type": "http request",
+        "z": "a818e87ea70195e2",
+        "name": "Approve User",
+        "method": "GET",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "/approve",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 460,
+        "y": 260,
+        "wires": [
+            [
+                "4f72c3bf02c6b846"
+            ]
+        ]
+    },
+    {
+        "id": "ff0d587eae351a76",
+        "type": "ui_text",
+        "z": "a818e87ea70195e2",
+        "group": "e241a2fd20b71d0b",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Thông báo:",
+        "format": "{{msg.payload}}",
+        "layout": "col-center",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 830,
+        "y": 320,
+        "wires": []
+    }
+]
